@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b7a5c">
+<title>过年前冲刺 · 打卡</title>
+<style>
+:root{
+  --bg:#0d1117;
+  --card:#161b22;
+  --card2:#1c2129;
+  --line:#232a33;
+  --text:#e6edf3;
+  --text2:#8b949e;
+  --text3:#5b6570;
+  --accent:#2ea043;
+  --accent2:#3fb950;
+  --accent-dim:#12261a;
+  --warn:#d29922;
+  --danger:#f85149;
+  --blue:#4493f8;
+  --r:14px;
+  --shadow:0 2px 12px rgba(0,0,0,.4);
+}
+@media(prefers-color-scheme:light){
+  :root{
+    --bg:#f2f4f7;--card:#fff;--card2:#f7f9fb;--line:#e3e8ee;
+    --text:#12181f;--text2:#5a6673;--text3:#98a2b0;
+    --accent:#0b7a5c;--accent2:#0d936e;--accent-dim:#e7f5ef;
+    --warn:#b7791f;--danger:#d92d20;--blue:#1570ef;
+    --shadow:0 2px 10px rgba(16,24,40,.06);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+  max-width:520px;margin:0 auto;min-height:100vh;
+}
+.wrap{padding:0 14px}
+
+/* ===== 顶部 ===== */
+.top{
+  padding:calc(14px + env(safe-area-inset-top)) 14px 12px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.top h1{font-size:17px;font-weight:700;letter-spacing:.2px}
+.top .sub{font-size:11.5px;color:var(--text2);margin-top:2px}
+.gear{
+  flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--text2);font-size:15px;display:grid;place-items:center;
+  cursor:pointer;transition:.15s;
+}
+.gear:active{transform:scale(.94)}
+
+/* ===== 主卡 ===== */
+.hero{
+  background:linear-gradient(150deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;
+  border-radius:50%;background:var(--accent);opacity:.07;pointer-events:none;
+}
+.hero-top{display:flex;align-items:center;gap:14px}
+.ring-wrap{position:relative;width:96px;height:96px;flex:0 0 auto}
+.ring{width:96px;height:96px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:url(#g1);transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1)}
+.ring-label{
+  position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.05;
+}
+.ring-label .n{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.ring-label .d{font-size:9.5px;color:var(--text2);margin-top:1px}
+.hero-meta{flex:1;min-width:0}
+.big-num{font-size:33px;font-weight:800;letter-spacing:-1px;line-height:1.05}
+.big-num small{font-size:14px;font-weight:600;color:var(--text2);margin-left:2px}
+.delta{font-size:12.5px;margin-top:5px;color:var(--text2)}
+.delta b{font-weight:700}
+.delta.down b{color:var(--accent2)}
+.delta.up b{color:var(--danger)}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;
+  padding:2.5px 8px;border-radius:20px;background:var(--accent-dim);color:var(--accent2);
+  margin-top:7px;
+}
+.pill.warn{background:rgba(210,153,34,.14);color:var(--warn)}
+.pill.danger{background:rgba(248,81,73,.14);color:var(--danger)}
+
+/* ===== 进度条组 ===== */
+.bars{margin-top:15px;display:flex;flex-direction:column;gap:11px}
+.bar-row .bar-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;margin-bottom:5px}
+.bar-head .lbl{color:var(--text2)}
+.bar-head .val{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.bar-head .val span{font-weight:500;color:var(--text3);font-size:10.5px}
+.track{height:7px;border-radius:6px;background:var(--line);overflow:hidden;position:relative}
+.fill{height:100%;border-radius:6px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.fill.g{background:linear-gradient(90deg,#1a7f37,#3fb950)}
+.fill.b{background:linear-gradient(90deg,#1f6feb,#4493f8)}
+.fill.y{background:linear-gradient(90deg,#9e6a03,#d29922)}
+.fill.r{background:linear-gradient(90deg,#b62324,#f85149)}
+
+/* ===== 打卡按钮 ===== */
+.cta{margin-top:14px}
+.btn-check{
+  width:100%;border:none;border-radius:13px;padding:15px;font-size:15.5px;font-weight:700;
+  color:#fff;background:linear-gradient(135deg,#1a7f37,#2ea043);
+  box-shadow:0 5px 18px rgba(46,160,67,.28);cursor:pointer;transition:.15s;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.btn-check:active{transform:scale(.985)}
+.btn-check.done{
+  background:var(--card2);color:var(--accent2);border:1px solid rgba(46,160,67,.4);
+  box-shadow:none;
+}
+
+/* ===== 通用卡片 ===== */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:15px;margin-top:12px;box-shadow:var(--shadow);
+}
+.card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-h h2{font-size:13.5px;font-weight:700;letter-spacing:.2px}
+.card-h .more{font-size:11.5px;color:var(--text2);cursor:pointer}
+
+/* ===== 网格统计 ===== */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:var(--card2);border-radius:11px;padding:11px 9px;text-align:center}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:10px;font-weight:600;color:var(--text3);margin-left:1px}
+.stat .k{font-size:10.5px;color:var(--text2);margin-top:3px}
+
+/* ===== 趋势图 ===== */
+.chart-box{position:relative;height:150px;margin-top:4px}
+canvas{width:100%;height:100%;display:block}
+
+/* ===== 日历 ===== */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.cal-title{font-size:12.5px;font-weight:700}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{
+  width:26px;height:26px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card2);color:var(--text2);font-size:12px;cursor:pointer;
+}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-wd{text-align:center;font-size:10px;color:var(--text3);padding-bottom:2px}
+.cal-d{
+  aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:11px;font-weight:600;
+  position:relative;border:1px solid transparent;font-variant-numeric:tabular-nums;
+}
+.cal-d.ok{background:rgba(46,160,67,.16);color:var(--accent2)}
+.cal-d.miss{background:var(--card2);color:var(--text3)}
+.cal-d.future{color:var(--text3);opacity:.4}
+.cal-d.today{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.cal-d.out{opacity:.12}
+.cal-d .dot{position:absolute;bottom:3px;width:3px;height:3px;border-radius:50%;background:var(--blue)}
+
+/* ===== 列表 ===== */
+.list{display:flex;flex-direction:column}
+.row{
+  display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line);
+}
+.row:last-child{border-bottom:none}
+.row .date{flex:0 0 62px;font-size:11.5px;color:var(--text2);font-variant-numeric:tabular-nums}
+.row .date b{display:block;color:var(--text);font-size:12.5px;font-weight:700}
+.row .mid{flex:1;min-width:0}
+.row .w{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.row .w small{font-size:10px;font-weight:600;color:var(--text3);margin-left:1px}
+.row .note{font-size:10.5px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .chg{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.chg.dn{color:var(--accent2)}
+.chg.up{color:var(--danger)}
+.chg.eq{color:var(--text3)}
+.row .del{
+  flex:0 0 auto;width:26px;height:26px;border-radius:7px;border:none;background:transparent;
+  color:var(--text3);font-size:14px;cursor:pointer;
+}
+.row .del:active{background:var(--danger);color:#fff}
+
+/* ===== 空状态 ===== */
+.empty{text-align:center;padding:26px 10px;color:var(--text3);font-size:12.5px}
+
+/* ===== 底部导航 ===== */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:flex;background:var(--card);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+  max-width:520px;margin:0 auto;
+}
+.nav button{
+  flex:1;border:none;background:transparent;padding:9px 4px 8px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:var(--text3);font-size:10px;font-weight:600;cursor:pointer;
+}
+.nav button .i{font-size:18px;line-height:1}
+.nav button.on{color:var(--accent2)}
+
+/* ===== 弹窗 ===== */
+.mask{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;
+  display:none;align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(3px);
+}
+.mask.on{display:flex}
+.sheet{
+  width:100%;max-width:520px;background:var(--card);
+  border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  animation:up .24s cubic-bezier(.32,.72,0,1);
+}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet h3{font-size:15px;font-weight:700;margin-bottom:14px;text-align:center}
+.sheet label{display:block;font-size:11.5px;color:var(--text2);margin-bottom:5px;margin-top:11px}
+.sheet input[type=number],.sheet input[type=text],.sheet input[type=date],.sheet select{
+  width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);
+  background:var(--card2);color:var(--text);font-size:16px;font-weight:600;
+  font-family:inherit;outline:none;
+}
+.sheet input:focus,.sheet select:focus{border-color:var(--accent)}
+.sheet .hint{font-size:10.5px;color:var(--text3);margin-top:5px;line-height:1.45}
+.sheet-btns{display:flex;gap:9px;margin-top:17px}
+.sheet-btns button{
+  flex:1;padding:13px;border-radius:12px;border:none;font-size:14.5px;font-weight:700;
+  font-family:inherit;cursor:pointer;
+}
+.b-cancel{background:var(--card2);color:var(--text2)}
+.b-ok{background:var(--accent);color:#fff}
+.b-ok:active{opacity:.85}
+.chk{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:13px;color:var(--text)}
+.chk input{width:19px;height:19px;accent-color:var(--accent)}
+
+/* ===== toast ===== */
+.toast{
+  position:fixed;left:50%;top:calc(20px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-14px);
+  background:#22272e;color:#fff;padding:9px 17px;border-radius:11px;font-size:12.5px;font-weight:600;
+  z-index:200;opacity:0;pointer-events:none;transition:.22s;white-space:nowrap;
+  box-shadow:0 6px 22px rgba(0,0,0,.4);
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-color-scheme:light){.toast{background:#1d2939}}
+
+/* ===== 视图切换 ===== */
+.view{display:none}
+.view.on{display:block}
+.mini-note{font-size:11px;color:var(--text3);line-height:1.6;margin-top:9px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <h1>过年前冲刺 🎯</h1>
+    <div class="sub" id="subLine">加载中…</div>
+  </div>
+  <button class="gear" id="btnGear" aria-label="设置">⚙</button>
+</div>
+
+<!-- ================= 今天 ================= -->
+<div class="view on" id="viewToday">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-top">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1a7f37"/>
+              <stop offset="100%" stop-color="#3fb950"/>
+            </linearGradient>
+          </defs>
+          <circle class="bg" cx="50" cy="50" r="43"/>
+          <circle class="fg" id="ringFg" cx="50" cy="50" r="43"
+                  stroke-dasharray="270.2" stroke-dashoffset="270.2"/>
+        </svg>
+        <div class="ring-label">
+          <div>
+            <div class="n" id="ringNum">0</div>
+            <div class="d" id="ringDen">/50 天</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="big-num" id="curWeight">—<small>kg</small></div>
+        <div class="delta" id="deltaLine">还没有记录</div>
+        <div class="pill" id="pacePill">—</div>
+      </div>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-head">
+          <span class="lbl">打卡进度</span>
+          <span class="val"><span id="checkDone">0</span> / 50 天 <span id="checkPct"></span></span>
+        </div>
+        <div class="track"><div class="fill g" id="barCheck" style="width:0"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head">
+          <span class="lbl">减重进度</span>
+          <span class="val" id="wVal">—</span>
+        </div>
+        <div class="track"><div class="fill b" id="barWeight" style="width:0"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-head">
+          <span class="lbl">剩余时间</span>
+          <span class="val" id="tVal">—</span>
+        </div>
+        <div class="track"><div class="fill y" id="barTime" style="width:0"></div></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <button class="btn-check" id="btnCheck">➕ 记录今天的体重</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>核心指标</h2></div>
+    <div class="grid">
+      <div class="stat"><div class="v" id="sStreak">0<small>天</small></div><div class="k">连续打卡</div></div>
+      <div class="stat"><div class="v" id="sLeft">—</div><div class="k">距春节</div></div>
+      <div class="stat"><div class="v" id="sGap">—</div><div class="k">还差(kg)</div></div>
+      <div class="stat"><div class="v" id="sTotal">—</div><div class="k">累计减重</div></div>
+      <div class="stat"><div class="v" id="sWeek">—</div><div class="k">近7天均速</div></div>
+      <div class="stat"><div class="v" id="sStay">—</div><div class="k">断卡余量</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <h2>体重趋势</h2>
+      <span class="more" id="chartRange">近 14 天</span>
+    </div>
+    <div class="chart-box"><canvas id="chart"></canvas></div>
+    <div class="mini-note" id="chartNote"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ================= 日历 ================= -->
+<div class="view" id="viewCal">
+<div class="wrap">
+  <div class="card" style="margin-top:14px">
+    <div class="cal-head">
+      <div class="cal-title" id="calTitle">—</div>
+      <div class="cal-nav">
+        <button id="calPrev">‹</button>
+        <button id="calNext">›</button>
+      </div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="mini-note" style="display:flex;gap:14px;flex-wrap:wrap">
+      <span><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:rgba(46,160,67,.5);vertical-align:middle"></span> 已打卡</span>
+      <span><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--card2);border:1px solid var(--line);vertical-align:middle"></span> 未打卡</span>
+      <span><span style="display:inline-block;width:9px;height:9px;border-radius:3px;border:1px solid var(--blue);vertical-align:middle"></span> 今天</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2>打卡统计</h2></div>
+    <div class="grid">
+      <div class="stat"><div class="v" id="cDone">0</div><div class="k">已完成</div></div>
+      <div class="stat"><div class="v" id="cMiss">0</div><div class="k">已错过</div></div>
+      <div class="stat"><div class="v" id="cRemain">0</div><div class="k">还差打卡</div></div>
+      <div class="stat"><div class="v" id="cCanMiss">0</div><div class="k">最多还能断</div></div>
+      <div class="stat"><div class="v" id="cRate">—</div><div class="k">打卡率</div></div>
+      <div class="stat"><div class="v" id="cStreakMax">—</div><div class="k">最长连续</div></div>
+    </div>
+    <div class="mini-note" id="calHint"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= 记录 ================= -->
+<div class="view" id="viewLog">
+<div class="wrap">
+  <div class="card" style="margin-top:14px">
+    <div class="card-h">
+      <h2>体重记录</h2>
+      <span class="more" id="logCount">0 条</span>
+    </div>
+    <div class="list" id="logList"></div>
+  </div>
+</div>
+</div>
+
+<!-- ================= 设置 ================= -->
+<div class="view" id="viewSet">
+<div class="wrap">
+  <div class="card" style="margin-top:14px">
+    <div class="card-h"><h2>目标设定</h2></div>
+    <div class="list">
+      <div class="row"><div class="mid"><div class="w" style="font-size:13px">当前目标体重</div></div><div id="setGoal" style="font-weight:800">—</div></div>
+      <div class="row"><div class="mid"><div class="w" style="font-size:13px">目标打卡天数</div></div><div id="setDays" style="font-weight:800">—</div></div>
+      <div class="row"><div class="mid"><div class="w" style="font-size:13px">截止日期</div></div><div id="setEnd" style="font-weight:800;font-size:12px">—</div></div>
+      <div class="row"><div class="mid"><div class="w" style="font-size:13px">身高</div></div><div id="setH" style="font-weight:800">—</div></div>
+    </div>
+    <div class="mini-note">点「保存」把全部数据写入 GitHub 仓库，多设备共享。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>云同步</h2><span class="more" id="syncState">—</span></div>
+    <label style="font-size:11.5px;color:var(--text2);display:block;margin-bottom:5px">GitHub Token</label>
+    <input type="text" id="tokenInput" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off"
+           style="width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-family:inherit;outline:none">
+    <div class="hint" style="font-size:10.5px;color:var(--text3);margin-top:6px;line-height:1.55">
+      只存在这台设备的浏览器里，不会写进代码。需要在 GitHub 生成一个带 repo 权限的 token。
+    </div>
+    <div class="sheet-btns" style="margin-top:13px">
+      <button class="b-cancel" id="btnPull">拉取远端</button>
+      <button class="b-ok" id="btnSaveToken">保存并上传</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><h2>数据</h2></div>
+    <div class="sheet-btns" style="margin-top:0">
+      <button class="b-cancel" id="btnExport">导出 JSON</button>
+      <button class="b-cancel" id="btnReset">清空重来</button>
+    </div>
+    <div class="mini-note" style="margin-top:11px">
+      版本 v1.0 · 数据存在你的 GitHub 仓库 <span style="color:var(--text2)">daily-weight</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= 弹窗：记录体重 ================= -->
+<div class="mask" id="maskWeight">
+  <div class="sheet">
+    <h3 id="weightTitle">记录今天的体重</h3>
+    <label>日期</label>
+    <input type="date" id="inDate">
+    <label>体重（kg）</label>
+    <input type="number" id="inWeight" step="0.1" min="30" max="300" placeholder="例如 100.7" inputmode="decimal">
+    <div class="hint" id="weightHint">建议早上起床、空腹、如厕后称，数据最稳定。</div>
+    <div class="chk"><input type="checkbox" id="inExercise"><span>今天有运动（30分钟以上，非必填）</span></div>
+    <label>备注（可选）</label>
+    <input type="text" id="inNote" placeholder="例如：吃了聚餐 / 感冒了" maxlength="40">
+    <div class="sheet-btns">
+      <button class="b-cancel" id="btnWeightCancel">取消</button>
+      <button class="b-ok" id="btnWeightOk">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 弹窗：设置 ================= -->
+<div class="mask" id="maskSet">
+  <div class="sheet">
+    <h3>修改目标</h3>
+    <label>目标体重（kg）</label>
+    <input type="number" id="setInGoal" step="0.1" inputmode="decimal">
+    <label>目标打卡天数</label>
+    <input type="number" id="setInDays" step="1" inputmode="numeric">
+    <label>截止日期</label>
+    <input type="date" id="setInEnd">
+    <label>身高（cm）</label>
+    <input type="number" id="setInHeight" step="1" inputmode="numeric">
+    <div class="sheet-btns">
+      <button class="b-cancel" id="btnSetCancel">取消</button>
+      <button class="b-ok" id="btnSetOk">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<nav class="nav">
+  <button class="on" data-v="today"><span class="i">🎯</span>今天</button>
+  <button data-v="cal"><span class="i">📅</span>日历</button>
+  <button data-v="log"><span class="i">📋</span>记录</button>
+  <button data-v="set"><span class="i">⚙️</span>设置</button>
+</nav>
+
+<script>
+/* ==========================================================
+   配置区 —— 唯一需要按仓库实际情况修改的地方
+   ========================================================== */
+const REPO_OWNER = 'junshitang';
+const REPO_NAME  = 'daily-weight';
+const DATA_FILE  = 'data.json';
+const BRANCH     = 'main';
+
+const GH_API = 'https://api.github.com/repos/' + REPO_OWNER + '/' + REPO_NAME + '/contents/' + DATA_FILE;
+const GH_RAW = 'https://raw.githubusercontent.com/' + REPO_OWNER + '/' + REPO_NAME + '/' + BRANCH + '/' + DATA_FILE + '?t=';
+/* ========================================================== */
+
+const LS_DATA  = 'dw_data_v1';
+const LS_TOKEN = 'dw_gh_token';
+const LS_SHA   = 'dw_gh_sha';
+
+/* ---------- 工具 ---------- */
+const $  = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+function dstr(d){ return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function parseD(s){ const a = s.split('-').map(Number); return new Date(a[0], a[1]-1, a[2]); }
+function todayStr(){ return dstr(new Date()); }
+function daysBetween(a, b){ return Math.round((parseD(b) - parseD(a)) / 86400000); }
+function addDays(s, n){ const d = parseD(s); d.setDate(d.getDate() + n); return dstr(d); }
+function fmt1(n){ return (Math.round(n*10)/10).toFixed(1); }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 2000);
+}
+
+/* ---------- 状态 ---------- */
+let data = null;         // { meta, entries }
+let pulling = false, pushing = false, pendingPush = false;
+let lastRemoteHash = '';
+let sha = localStorage.getItem(LS_SHA) || null;
+let calMonth = null;     // {y, m}
+
+/* ---------- 默认数据 ---------- */
+function defaultData(){
+  return {
+    version: 1,
+    meta: {
+      heightCm: 183,
+      startWeight: 100.7,
+      startDate: '2026-12-03',
+      goalWeight: 95.0,
+      goalDays: 50,
+      windowStart: '2026-11-30',
+      windowEnd: '2027-02-05',
+      phaseName: '过年前冲刺',
+      restartWeight: 102.2,
+      restartDate: '2026-11-30'
+    },
+    entries: []
+  };
+}
+
+/* ---------- 派生计算 ---------- */
+function sortedEntries(){
+  return data.entries
+    .filter(e => e && e.date && typeof e.weight === 'number' && e.weight > 0)
+    .sort((a, b) => a.date < b.date ? -1 : 1);
+}
+
+function compute(){
+  const m = data.meta;
+  const S = parseD(m.windowStart), E = parseD(m.windowEnd);
+  const today = todayStr();
+  const totalDays = daysBetween(m.windowStart, m.windowEnd) + 1;
+
+  // 已发生（含今天）的窗口天数
+  const todayD = parseD(today);
+  let elapsed = 0;
+  if (todayD >= S && todayD <= E) elapsed = daysBetween(m.windowStart, today) + 1;
+  else if (todayD > E) elapsed = totalDays;
+  const remainDays = Math.max(0, daysBetween(today, m.windowEnd));
+
+  // 打卡统计
+  const listed = sortedEntries();
+  const dates = new Set(listed.map(e => e.date));
+  let done = 0, miss = 0;
+  for (let i = 0; i < elapsed; i++){
+    const d = addDays(m.windowStart, i);
+    if (dates.has(d)) done++; else miss++;
+  }
+  // 今天还没打卡不算"错过"
+  const todayOk = dates.has(today);
+  if (!todayOk && elapsed > 0) { miss = Math.max(0, miss - 1); }
+
+  const remainCheck = Math.max(0, m.goalDays - done);
+  const canMiss = Math.max(0, remainDays - remainCheck); // 未来还能断几天
+
+  // 连续打卡（从今天或昨天往回数）
+  let streak = 0;
+  let cursor = todayOk ? today : addDays(today, -1);
+  while (dates.has(cursor)) { streak++; cursor = addDays(cursor, -1); }
+
+  // 最长连续
+  let maxStreak = 0, run = 0, prev = null;
+  for (const e of listed){
+    if (prev && daysBetween(prev, e.date) === 1) run++; else run = 1;
+    if (run > maxStreak) maxStreak = run;
+    prev = e.date;
+  }
+
+  // 当前体重
+  let cur = null, prevW = null;
+  if (listed.length){
+    cur = listed[listed.length - 1];
+    if (listed.length > 1) prevW = listed[listed.length - 2];
+  }
+  const latestW = cur ? cur.weight : m.startWeight;
+
+  // 近7天速度：取7天前最近的一条
+  let weekRate = null;
+  const sevenAgo = addDays(today, -7);
+  for (let i = listed.length - 1; i >= 0; i--){
+    if (listed[i].date <= sevenAgo){ weekRate = (latestW - listed[i].weight) / 7; break; }
+  }
+
+  const totalLost = (cur ? m.restartWeight : m.restartWeight) - latestW;
+  const gap = latestW - m.goalWeight;
+  const startSpan = (m.restartWeight != null ? m.restartWeight : m.startWeight) - m.goalWeight;
+  const doneSpan = (m.restartWeight != null ? m.restartWeight : m.startWeight) - latestW;
+  const weightPct = startSpan > 0 ? clamp(doneSpan / startSpan, 0, 1) : 0;
+  const checkPct  = clamp(done / m.goalDays, 0, 1);
+  const timePct   = totalDays ? clamp(elapsed / totalDays, 0, 1) : 0;
+
+  return {
+    totalDays, elapsed, remainDays, done, miss, remainCheck, canMiss,
+    streak, maxStreak, latestW, prevW, weekRate, totalLost, gap,
+    weightPct, checkPct, timePct, todayOk, listed, today
+  };
+}
+
+/* ---------- 渲染：今天 ---------- */
+function renderToday(){
+  const m = data.meta, c = compute();
+
+  $('subLine').textContent = '距 ' + m.windowEnd.slice(5).replace('-', '/') + ' 还有 '
+    + c.remainDays + ' 天 · 目标 ' + fmt1(m.goalWeight) + 'kg';
+
+  // 环
+  const CIRC = 2 * Math.PI * 43;
+  const p = c.checkPct;
+  $('ringFg').setAttribute('stroke-dasharray', CIRC.toFixed(1));
+  $('ringFg').setAttribute('stroke-dashoffset', (CIRC * (1 - p)).toFixed(1));
+  $('ringNum').textContent = c.done;
+
+  // 当前体重
+  $('curWeight').innerHTML = fmt1(c.latestW) + '<small>kg</small>';
+
+  // 变化
+  if (c.prevW){
+    const d = c.latestW - c.prevW.weight;
+    const cls = d < -0.001 ? 'down' : (d > 0.001 ? 'up' : '');
+    const arrow = d < -0.001 ? '↓' : (d > 0.001 ? '↑' : '·');
+    $('deltaLine').className = 'delta ' + cls;
+    $('deltaLine').innerHTML = '较上次 <b>' + arrow + ' ' + fmt1(Math.abs(d)) + ' kg</b>';
+  } else {
+    $('deltaLine').className = 'delta';
+    $('deltaLine').textContent = '累计减重 ' + fmt1(c.totalLost) + ' kg';
+  }
+
+  // 节奏
+  let ratePerDay = null;
+  if (c.remainDays > 0 && c.gap > 0) ratePerDay = c.gap / c.remainDays;
+  else if (c.gap <= 0) ratePerDay = 0;
+  const pill = $('pacePill');
+  if (c.gap <= 0){
+    pill.className = 'pill';
+    pill.textContent = '🎉 目标达成！';
+  } else if (ratePerDay != null){
+    const perWeek = ratePerDay * 7;
+    const ok = perWeek <= 0.9;
+    pill.className = 'pill' + (ok ? '' : ' warn');
+    pill.textContent = '需要每周 -' + (Math.round(perWeek * 10) / 10) + ' kg';
+  }
+
+  // 进度条
+  $('barCheck').style.width = (c.checkPct * 100) + '%';
+  $('checkDone').textContent = c.done;
+  $('checkPct').textContent = '(' + Math.round(c.checkPct * 100) + '%)';
+  $('barWeight').style.width = (c.weightPct * 100) + '%';
+  $('wVal').innerHTML = fmt1(Math.max(0, c.gap)) + ' kg <span>待减</span>';
+  $('barTime').style.width = (c.timePct * 100) + '%';
+  $('tVal').innerHTML = c.remainDays + ' 天 <span>剩余</span>';
+
+  // 指标格
+  $('sStreak').innerHTML = c.streak + '<small>天</small>';
+  $('sLeft').innerHTML = c.remainDays + '<small>天</small>';
+  $('sGap').innerHTML = c.gap > 0 ? fmt1(c.gap) : '0';
+  $('sTotal').innerHTML = fmt1(Math.max(0, c.totalLost));
+  $('sWeek').innerHTML = c.weekRate == null ? '—' : ((c.weekRate > 0 ? '+' : '') + (Math.round(c.weekRate * 100) / 100));
+  $('sStay').innerHTML = c.canMiss + '<small>天</small>';
+
+  // 打卡按钮态
+  const btn = $('btnCheck');
+  if (c.todayOk){
+    btn.className = 'btn-check done';
+    btn.textContent = '✓ 今天已打卡 · 点此修改';
+  } else {
+    btn.className = 'btn-check';
+    btn.textContent = '➕ 记录今天的体重';
+  }
+
+  renderChart(c);
+}
+
+/* ---------- 趋势图 ---------- */
+function renderChart(c){
+  const canvas = $('chart');
+  const box = canvas.parentElement;
+  const dpr = window.devicePixelRatio || 1;
+  const W = box.clientWidth, H = box.clientHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const cs = getComputedStyle(document.body);
+  const colLine = cs.getPropertyValue('--line').trim();
+  const colText3 = cs.getPropertyValue('--text3').trim();
+  const colAccent = cs.getPropertyValue('--accent2').trim();
+  const colGoal = cs.getPropertyValue('--blue').trim();
+
+  // 取最近 14 天窗口内的点
+  const recent = c.listed.slice(-14);
+  if (recent.length < 2){
+    ctx.fillStyle = colText3;
+    ctx.font = '12px -apple-system,sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('至少记录 2 次才能显示趋势', W / 2, H / 2);
+    $('chartNote').textContent = '';
+    return;
+  }
+
+  const padL = 34, padR = 8, padT = 10, padB = 18;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const vals = recent.map(e => e.weight);
+  let min = Math.min(...vals), max = Math.max(...vals);
+  if (max - min < 1) { const mid = (max + min) / 2; min = mid - 0.5; max = mid + 0.5; }
+  const pad = (max - min) * 0.18;
+  min -= pad; max += pad;
+
+  const X = i => padL + (recent.length === 1 ? iw / 2 : (i / (recent.length - 1)) * iw);
+  const Y = v => padT + (1 - (v - min) / (max - min)) * ih;
+
+  // 水平网格
+  ctx.strokeStyle = colLine; ctx.lineWidth = 1;
+  ctx.fillStyle = colText3; ctx.font = '9.5px -apple-system,sans-serif';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  const steps = 3;
+  for (let i = 0; i <= steps; i++){
+    const v = min + (max - min) * (i / steps);
+    const y = Y(v);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText(fmt1(v), padL - 5, y);
+  }
+
+  // 目标线
+  const g = data.meta.goalWeight;
+  if (g >= min && g <= max){
+    const gy = Y(g);
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = colGoal; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
+    ctx.restore();
+  }
+
+  // 面积
+  const grad = ctx.createLinearGradient(0, padT, 0, padT + ih);
+  grad.addColorStop(0, 'rgba(46,160,67,.28)');
+  grad.addColorStop(1, 'rgba(46,160,67,0)');
+  ctx.beginPath();
+  ctx.moveTo(X(0), Y(recent[0].weight));
+  for (let i = 1; i < recent.length; i++) ctx.lineTo(X(i), Y(recent[i].weight));
+  ctx.lineTo(X(recent.length - 1), padT + ih);
+  ctx.lineTo(X(0), padT + ih);
+  ctx.closePath();
+  ctx.fillStyle = grad; ctx.fill();
+
+  // 折线
+  ctx.beginPath();
+  ctx.moveTo(X(0), Y(recent[0].weight));
+  for (let i = 1; i < recent.length; i++) ctx.lineTo(X(i), Y(recent[i].weight));
+  ctx.strokeStyle = colAccent; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // 点
+  for (let i = 0; i < recent.length; i++){
+    ctx.beginPath();
+    ctx.arc(X(i), Y(recent[i].weight), 2.8, 0, Math.PI * 2);
+    ctx.fillStyle = colAccent; ctx.fill();
+    ctx.strokeStyle = cs.getPropertyValue('--card').trim(); ctx.lineWidth = 1.6; ctx.stroke();
+  }
+
+  // 首尾标签
+  ctx.fillStyle = colText3; ctx.font = '9.5px -apple-system,sans-serif'; ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  ctx.fillText(recent[0].date.slice(5), padL, padT + ih + 4);
+  ctx.textAlign = 'right';
+  ctx.fillText(recent[recent.length - 1].date.slice(5), W - padR, padT + ih + 4);
+
+  const span = daysBetween(recent[0].date, recent[recent.length - 1].date);
+  $('chartNote').textContent = '近 ' + recent.length + ' 次记录跨度 ' + span + ' 天，'
+    + '变化 ' + (recent[recent.length-1].weight - recent[0].weight > 0 ? '+' : '')
+    + fmt1(recent[recent.length-1].weight - recent[0].weight) + ' kg';
+}
+
+/* ---------- 渲染：日历 ---------- */
+function renderCal(){
+  const m = data.meta, c = compute();
+  if (!calMonth){
+    const t = new Date();
+    calMonth = { y: t.getFullYear(), m: t.getMonth() };
+  }
+  const { y, m: mo } = calMonth;
+  $('calTitle').textContent = y + ' 年 ' + (mo + 1) + ' 月';
+
+  const first = new Date(y, mo, 1);
+  const startWd = first.getDay();          // 0=周日
+  const dim = new Date(y, mo + 1, 0).getDate();
+
+  const dates = new Set(c.listed.map(e => e.date));
+  const S = m.windowStart, E = m.windowEnd, today = todayStr();
+
+  const wds = ['日','一','二','三','四','五','六'];
+  let html = wds.map(w => '<div class="cal-wd">' + w + '</div>').join('');
+  for (let i = 0; i < startWd; i++) html += '<div class="cal-d out"></div>';
+  for (let d = 1; d <= dim; d++){
+    const ds = y + '-' + pad(mo + 1) + '-' + pad(d);
+    let cls = 'cal-d';
+    const inWin = ds >= S && ds <= E;
+    if (ds > today) cls += ' future';
+    else if (dates.has(ds)) cls += ' ok';
+    else if (inWin) cls += ' miss';
+    else cls += ' out';
+    if (ds === today) cls += ' today';
+    html += '<div class="' + cls + '">' + d + (ds === today ? '<span class="dot"></span>' : '') + '</div>';
+  }
+  $('calGrid').innerHTML = html;
+
+  // 统计
+  $('cDone').textContent = c.done;
+  $('cMiss').textContent = c.miss;
+  $('cRemain').textContent = c.remainCheck;
+  $('cCanMiss').textContent = c.canMiss;
+  const rate = (c.done + c.miss) > 0 ? Math.round(c.done / (c.done + c.miss) * 100) : 100;
+  $('cRate').textContent = rate + '%';
+  $('cStreakMax').textContent = c.maxStreak + '天';
+
+  const perWeek = c.remainDays > 0 ? (c.remainCheck / (c.remainDays / 7)) : 0;
+  $('calHint').innerHTML = '未来 ' + c.remainDays + ' 天里还需打卡 <b>' + c.remainCheck + '</b> 天，'
+    + '约每周 <b>' + (Math.round(perWeek * 10) / 10) + '</b> 天。'
+    + (c.canMiss > 0 ? '还能断 <b>' + c.canMiss + '</b> 天，但有富余。' : '⚠️ 已经没有断卡余量了，一天都不能断。');
+}
+
+/* ---------- 渲染：记录列表 ---------- */
+function renderLog(){
+  const list = sortedEntries().slice().reverse();
+  $('logCount').textContent = list.length + ' 条';
+  if (!list.length){
+    $('logList').innerHTML = '<div class="empty">还没有记录，点「今天」页的按钮开始</div>';
+    return;
+  }
+  const all = sortedEntries();
+  const prevMap = {};
+  for (let i = 1; i < all.length; i++) prevMap[all[i].date] = all[i - 1].weight;
+
+  $('logList').innerHTML = list.map(e => {
+    const p = prevMap[e.date];
+    let chgHtml = '<span class="chg eq">—</span>';
+    if (typeof p === 'number'){
+      const d = e.weight - p;
+      const cls = d < -0.001 ? 'dn' : (d > 0.001 ? 'up' : 'eq');
+      const sign = d < -0.001 ? '↓' : (d > 0.001 ? '↑' : '');
+      chgHtml = '<span class="chg ' + cls + '">' + sign + fmt1(Math.abs(d)) + '</span>';
+    }
+    const wd = ['日','一','二','三','四','五','六'][parseD(e.date).getDay()];
+    return '<div class="row">'
+      + '<div class="date"><b>' + e.date.slice(5) + '</b>周' + wd + '</div>'
+      + '<div class="mid"><div class="w">' + fmt1(e.weight) + '<small>kg</small>'
+      + (e.exercise ? ' <span style="font-size:11px">🏃</span>' : '') + '</div>'
+      + (e.note ? '<div class="note">' + esc(e.note) + '</div>' : '') + '</div>'
+      + chgHtml
+      + '<button class="del" data-del="' + e.date + '">✕</button>'
+      + '</div>';
+  }).join('');
+
+  document.querySelectorAll('[data-del]').forEach(b => {
+    b.onclick = () => {
+      const ds = b.getAttribute('data-del');
+      if (!confirm('删除 ' + ds + ' 的记录？')) return;
+      data.entries = data.entries.filter(x => x.date !== ds);
+      save();
+      renderAll();
+      toast('已删除');
+    };
+  });
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- 渲染：设置 ---------- */
+function renderSet(){
+  const m = data.meta;
+  $('setGoal').textContent = fmt1(m.goalWeight) + ' kg';
+  $('setDays').textContent = m.goalDays + ' 天';
+  $('setEnd').textContent = m.windowEnd;
+  $('setH').textContent = m.heightCm + ' cm';
+  const tk = localStorage.getItem(LS_TOKEN);
+  $('syncState').textContent = tk ? '☁️ 已配置' : '💻 仅本地';
+  if (tk && !$('tokenInput').value) $('tokenInput').placeholder = '已保存（' + tk.slice(0, 6) + '…）';
+}
+
+function renderAll(){
+  renderToday();
+  renderCal();
+  renderLog();
+  renderSet();
+}
+
+/* ---------- 存档 ---------- */
+function persistLocal(){
+  try { localStorage.setItem(LS_DATA, JSON.stringify(data)); } catch(e){}
+}
+function save(){
+  persistLocal();
+  pushRemote();
+}
+
+/* ---------- 云同步 ---------- */
+function getToken(){ return localStorage.getItem(LS_TOKEN) || ''; }
+
+async function pullRemote(silent){
+  if (pulling) return;
+  pulling = true;
+  try {
+    const r = await fetch(GH_RAW + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const remote = await r.json();
+    if (!remote || !remote.meta || !Array.isArray(remote.entries)) throw new Error('格式不对');
+    const h = JSON.stringify(remote);
+    if (h === lastRemoteHash) { pulling = false; return; }
+    lastRemoteHash = h;
+    // 合并：以日期为键，远端优先，本地独有保留
+    const map = {};
+    remote.entries.forEach(e => { if (e && e.date) map[e.date] = e; });
+    data.entries.forEach(e => { if (e && e.date && !map[e.date]) map[e.date] = e; });
+    data.meta = remote.meta;
+    data.entries = Object.values(map);
+    persistLocal();
+    renderAll();
+    if (!silent) toast('已拉取远端数据');
+  } catch(e){
+    if (!silent) toast('拉取失败：' + e.message);
+  }
+  pulling = false;
+}
+
+async function pushRemote(){
+  const token = getToken();
+  if (!token) return;
+  if (pushing) { pendingPush = true; return; }
+  pushing = true;
+  try {
+    const content = JSON.stringify(data, null, 2);
+    const body = { message: 'update weight ' + todayStr(), content: b64utf8(content), branch: BRANCH };
+    if (sha) body.sha = sha;
+    else {
+      const info = await fetch(GH_API, { headers: { Authorization: 'token ' + token } });
+      if (info.ok){ const j = await info.json(); sha = j.sha; localStorage.setItem(LS_SHA, sha); }
+    }
+    const res = await fetch(GH_API, {
+      method: 'PUT',
+      headers: { Authorization: 'token ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const j = await res.json();
+    if (res.ok && j.content && j.content.sha){
+      sha = j.content.sha;
+      localStorage.setItem(LS_SHA, sha);
+      lastRemoteHash = JSON.stringify(data);
+      toast('☁️ 已同步');
+    } else {
+      sha = null;
+      toast('同步失败：' + (j.message || res.status));
+    }
+  } catch(e){
+    toast('同步失败：' + e.message);
+  }
+  pushing = false;
+  if (pendingPush){ pendingPush = false; pushRemote(); }
+}
+function b64utf8(s){
+  return btoa(unescape(encodeURIComponent(s)));
+}
+
+/* ---------- 交互：视图切换 ---------- */
+function switchView(v){
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('on'));
+  const map = { today: 'viewToday', cal: 'viewCal', log: 'viewLog', set: 'viewSet' };
+  $(map[v]).classList.add('on');
+  document.querySelectorAll('.nav button').forEach(b => {
+    b.classList.toggle('on', b.getAttribute('data-v') === v);
+  });
+  if (v === 'cal') renderCal();
+  if (v === 'log') renderLog();
+  if (v === 'set') renderSet();
+  if (v === 'today') renderToday();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.nav button').forEach(b => {
+  b.onclick = () => switchView(b.getAttribute('data-v'));
+});
+
+/* ---------- 交互：记录体重 ---------- */
+function openWeight(dateStr){
+  const ds = dateStr || todayStr();
+  $('weightTitle').textContent = ds === todayStr() ? '记录今天的体重' : '补记 ' + ds;
+  $('inDate').value = ds;
+  const exist = data.entries.find(e => e.date === ds);
+  $('inWeight').value = exist ? exist.weight : '';
+  $('inNote').value = exist && exist.note ? exist.note : '';
+  $('inExercise').checked = exist ? !!exist.exercise : false;
+  $('maskWeight').classList.add('on');
+  setTimeout(() => $('inWeight').focus(), 260);
+}
+function closeWeight(){
+  $('maskWeight').classList.remove('on');
+  $('inWeight').blur();
+}
+
+$('btnCheck').onclick = () => openWeight(todayStr());
+$('btnWeightCancel').onclick = closeWeight;
+$('maskWeight').onclick = e => { if (e.target === $('maskWeight')) closeWeight(); };
+
+$('btnWeightOk').onclick = () => {
+  const ds = $('inDate').value;
+  const w = parseFloat($('inWeight').value);
+  if (!ds) return toast('请选择日期');
+  if (!(w > 20 && w < 400)) return toast('请输入合理的体重');
+  const note = $('inNote').value.trim();
+  const exercise = $('inExercise').checked;
+
+  if (ds < data.meta.windowStart) return toast('日期早于本次启动日');
+  const idx = data.entries.findIndex(e => e.date === ds);
+  const rec = { date: ds, weight: Math.round(w * 10) / 10, note: note, exercise: exercise, checked: true };
+  if (idx >= 0) data.entries[idx] = rec; else data.entries.push(rec);
+  data.entries.sort((a, b) => a.date < b.date ? -1 : 1);
+
+  save();
+  closeWeight();
+  renderAll();
+  toast('✓ ' + ds + ' 已打卡');
+};
+
+/* ---------- 交互：设置 ---------- */
+$('btnGear').onclick = () => {
+  calMonth = null;
+  switchView('set');
+};
+$('btnSetCancel').onclick = () => $('maskSet').classList.remove('on');
+$('maskSet').onclick = e => { if (e.target === $('maskSet')) $('maskSet').classList.remove('on'); };
+
+document.querySelectorAll('#viewSet .row').forEach(r => {
+  r.style.cursor = 'pointer';
+  r.onclick = () => {
+    const m = data.meta;
+    $('setInGoal').value = m.goalWeight;
+    $('setInDays').value = m.goalDays;
+    $('setInEnd').value = m.windowEnd;
+    $('setInHeight').value = m.heightCm;
+    $('maskSet').classList.add('on');
+  };
+});
+$('btnSetOk').onclick = () => {
+  const g = parseFloat($('setInGoal').value);
+  const d = parseInt($('setInDays').value, 10);
+  const e = $('setInEnd').value;
+  const h = parseInt($('setInHeight').value, 10);
+  if (g > 0) data.meta.goalWeight = Math.round(g * 10) / 10;
+  if (d > 0) data.meta.goalDays = d;
+  if (e) data.meta.windowEnd = e;
+  if (h > 0) data.meta.heightCm = h;
+  $('maskSet').classList.remove('on');
+  save();
+  renderAll();
+  toast('目标已更新');
+};
+
+$('btnSaveToken').onclick = () => {
+  const t = $('tokenInput').value.trim();
+  if (!t) return toast('请填写 token');
+  localStorage.setItem(LS_TOKEN, t);
+  sha = null;
+  $('tokenInput').value = '';
+  renderSet();
+  pushRemote();
+};
+$('btnPull').onclick = () => pullRemote(false);
+
+$('btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'daily-weight-' + todayStr() + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('已导出');
+};
+$('btnReset').onclick = () => {
+  if (!confirm('清空本机所有记录？这个操作不可撤销。')) return;
+  data = defaultData();
+  persistLocal();
+  renderAll();
+  toast('已清空');
+};
+
+/* ---------- 日历翻页 ---------- */
+$('calPrev').onclick = () => {
+  calMonth.m--; if (calMonth.m < 0){ calMonth.m = 11; calMonth.y--; }
+  renderCal();
+};
+$('calNext').onclick = () => {
+  calMonth.m++; if (calMonth.m > 11){ calMonth.m = 0; calMonth.y++; }
+  renderCal();
+};
+
+/* ---------- 启动 ---------- */
+function boot(){
+  const local = localStorage.getItem(LS_DATA);
+  if (local){
+    try {
+      const d = JSON.parse(local);
+      if (d && d.meta && Array.isArray(d.entries)) data = d; else data = defaultData();
+    } catch(e){ data = defaultData(); }
+  } else {
+    data = defaultData();
+    persistLocal();
+  }
+  renderAll();
+  pullRemote(true);
+
+  // 每 30 秒拉一次远端
+  setInterval(() => {
+    if (document.hidden) return;
+    if (pushing) return;
+    pullRemote(true);
+  }, 30000);
+
+  // 日期变化时刷新
+  let curDay = todayStr();
+  setInterval(() => {
+    const nd = todayStr();
+    if (nd !== curDay){ curDay = nd; renderAll(); }
+  }, 60000);
+}
+window.addEventListener('resize', () => { if (data) renderToday(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && data) { pullRemote(true); renderToday(); }
+});
+boot();
+</script>
+</body>
+</html>
