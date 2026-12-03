@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "meta": {
+    "heightCm": 183,
+    "startWeight": 100.7,
+    "startDate": "2026-12-03",
+    "goalWeight": 95.0,
+    "goalDays": 50,
+    "windowStart": "2026-11-30",
+    "windowEnd": "2027-02-05",
+    "phaseName": "过年前冲刺",
+    "restartWeight": 102.2,
+    "restartDate": "2026-11-30",
+    "historyWeight": 112,
+    "historyDate": "2026-06-01"
+  },
+  "entries": [
+    { "date": "2026-11-30", "weight": 102.2, "note": "重启第一天", "exercise": false, "checked": true },
+    { "date": "2026-12-01", "weight": null },
+    { "date": "2026-12-02", "weight": null },
+    { "date": "2026-12-03", "weight": 100.7, "note": "今天", "exercise": false, "checked": true }
+  ]
+}
