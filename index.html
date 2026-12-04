@@ -57,6 +57,17 @@ body{
 }
 .gear:active{transform:scale(.94)}
 
+/* 同步失败提示条——必须显眼，不能无声失败 */
+.sync-bar{
+  margin:0 14px 10px;padding:9px 12px;border-radius:11px;font-size:11.5px;
+  line-height:1.5;cursor:pointer;border:1px solid transparent;
+}
+.sync-bar.err{
+  background:rgba(210,153,34,.13);border-color:rgba(210,153,34,.4);color:var(--warn);
+}
+.sync-bar b{text-decoration:underline}
+.sync-bar:active{opacity:.7}
+
 /* ===== 主卡 ===== */
 .hero{
   background:linear-gradient(150deg,var(--card) 0%,var(--card2) 100%);
@@ -261,6 +272,8 @@ canvas{width:100%;height:100%;display:block}
   <button class="gear" id="btnGear" aria-label="设置">⚙</button>
 </div>
 
+<div class="sync-bar err" id="syncBar" style="display:none"></div>
+
 <!-- ================= 今天 ================= -->
 <div class="view on" id="viewToday">
 <div class="wrap">
@@ -415,7 +428,7 @@ canvas{width:100%;height:100%;display:block}
       只存在这台设备的浏览器里，不会写进代码。需要在 GitHub 生成一个带 repo 权限的 token。
     </div>
     <div class="sheet-btns" style="margin-top:13px">
-      <button class="b-cancel" id="btnPull">拉取远端</button>
+      <button class="b-cancel" id="btnPull">↓ 拉取远端数据</button>
       <button class="b-ok" id="btnSaveToken">保存并上传</button>
     </div>
   </div>
@@ -922,6 +935,23 @@ function save(){
 /* ---------- 云同步 ---------- */
 function getToken(){ return localStorage.getItem(LS_TOKEN) || ''; }
 
+/* 同步状态标记：让"失败"可见，不再无声失败 */
+function setSyncState(state, msg){
+  const el = $('syncState');
+  if (el) el.textContent = msg;
+  const bar = $('syncBar');
+  if (!bar) return;
+  if (state === 'err'){
+    bar.style.display = 'block';
+    bar.className = 'sync-bar err';
+    bar.innerHTML = '⚠️ 连不上 GitHub，现在显示的是本机缓存，<b>点这里重试</b>';
+    bar.onclick = () => pullRemote(false);
+  } else {
+    bar.style.display = 'none';
+    bar.onclick = null;
+  }
+}
+
 async function pullRemote(silent){
   if (pulling) return;
   pulling = true;
@@ -941,8 +971,10 @@ async function pullRemote(silent){
     data.entries = Object.values(map);
     persistLocal();
     renderAll();
-    if (!silent) toast('已拉取远端数据');
+    setSyncState('ok', '☁️ 已同步');
+    if (!silent) toast('已拉取远端数据（' + data.entries.filter(e => e.weight != null).length + ' 条记录）');
   } catch(e){
+    setSyncState('err', '⚠️ 同步失败');
     if (!silent) toast('拉取失败：' + e.message);
   }
   pulling = false;
@@ -1130,7 +1162,8 @@ function boot(){
     persistLocal();
   }
   renderAll();
-  pullRemote(true);
+  // 打开页面立刻拉一次，并且把结果说出来（成功/失败都提示）
+  pullRemote(false);
 
   // 每 30 秒拉一次远端
   setInterval(() => {
