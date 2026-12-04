@@ -16,8 +16,8 @@
   },
   "entries": [
     { "date": "2026-11-30", "weight": 102.2, "note": "重启第一天", "exercise": false, "checked": true },
-    { "date": "2026-12-01", "weight": null },
-    { "date": "2026-12-02", "weight": null },
+    { "date": "2026-12-01", "weight": 101.4, "note": "", "exercise": false, "checked": true },
+    { "date": "2026-12-02", "weight": 101.0, "note": "", "exercise": false, "checked": true },
     { "date": "2026-12-03", "weight": 100.7, "note": "今天", "exercise": false, "checked": true }
   ]
 }
