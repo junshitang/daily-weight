@@ -65,6 +65,9 @@ body{
 .sync-bar.err{
   background:rgba(210,153,34,.13);border-color:rgba(210,153,34,.4);color:var(--warn);
 }
+.sync-bar.warn{
+  background:rgba(68,147,248,.11);border-color:rgba(68,147,248,.35);color:var(--blue);
+}
 .sync-bar b{text-decoration:underline}
 .sync-bar:active{opacity:.7}
 
@@ -942,14 +945,28 @@ function setSyncState(state, msg){
   const bar = $('syncBar');
   if (!bar) return;
   if (state === 'err'){
+    // 没配 token 时，"仅本地"比"连不上"更准确，别把真正的问题盖住
+    if (!getToken()){ setLocalBar(); return; }
     bar.style.display = 'block';
     bar.className = 'sync-bar err';
     bar.innerHTML = '⚠️ 连不上 GitHub，现在显示的是本机缓存，<b>点这里重试</b>';
     bar.onclick = () => pullRemote(false);
+  } else if (state === 'local'){
+    setLocalBar();
   } else {
     bar.style.display = 'none';
     bar.onclick = null;
   }
+}
+
+/* 未配 token：数据只在本地，必须让用户看得见 */
+function setLocalBar(){
+  const bar = $('syncBar');
+  if (!bar) return;
+  bar.style.display = 'block';
+  bar.className = 'sync-bar warn';
+  bar.innerHTML = '💾 记录只存在这台手机里，换设备或清缓存会丢。<b>点这里开启云备份</b>';
+  bar.onclick = () => { switchView('set'); setTimeout(() => { const t = $('tokenInput'); if (t) t.focus(); }, 260); };
 }
 
 async function pullRemote(silent){
@@ -963,15 +980,29 @@ async function pullRemote(silent){
     const h = JSON.stringify(remote);
     if (h === lastRemoteHash) { pulling = false; return; }
     lastRemoteHash = h;
-    // 合并：以日期为键，远端优先，本地独有保留
+    // 合并：以日期为键。有体重的优先于没体重的；都有体重时取较新的那条
     const map = {};
+    const better = (a, b) => {
+      const aHas = a.weight != null, bHas = b.weight != null;
+      if (aHas && !bHas) return a;
+      if (!aHas && bHas) return b;
+      return (a.updatedAt || '') >= (b.updatedAt || '') ? a : b;
+    };
     remote.entries.forEach(e => { if (e && e.date) map[e.date] = e; });
-    data.entries.forEach(e => { if (e && e.date && !map[e.date]) map[e.date] = e; });
+    data.entries.forEach(e => {
+      if (!e || !e.date) return;
+      map[e.date] = map[e.date] ? better(e, map[e.date]) : e;
+    });
     data.meta = remote.meta;
-    data.entries = Object.values(map);
+    data.entries = Object.values(map).sort((x, y) => (x.date < y.date ? -1 : 1));
     persistLocal();
     renderAll();
-    setSyncState('ok', '☁️ 已同步');
+    // 只有真的上传过（有 token）才算"已同步"；否则仍是仅本地
+    if (getToken()){
+      setSyncState('ok', '☁️ 已同步');
+    } else {
+      setSyncState('local', '💻 仅本地');
+    }
     if (!silent) toast('已拉取远端数据（' + data.entries.filter(e => e.weight != null).length + ' 条记录）');
   } catch(e){
     setSyncState('err', '⚠️ 同步失败');
@@ -982,7 +1013,12 @@ async function pullRemote(silent){
 
 async function pushRemote(){
   const token = getToken();
-  if (!token) return;
+  if (!token){
+    // 不再无声跳过：明确告诉用户数据只在本地
+    setSyncState('local', '💻 仅本地');
+    setLocalBar();
+    return;
+  }
   if (pushing) { pendingPush = true; return; }
   pushing = true;
   try {
@@ -1067,7 +1103,7 @@ $('btnWeightOk').onclick = () => {
 
   if (ds < data.meta.windowStart) return toast('日期早于本次启动日');
   const idx = data.entries.findIndex(e => e.date === ds);
-  const rec = { date: ds, weight: Math.round(w * 10) / 10, note: note, exercise: exercise, checked: true };
+  const rec = { date: ds, weight: Math.round(w * 10) / 10, note: note, exercise: exercise, checked: true, updatedAt: new Date().toISOString() };
   if (idx >= 0) data.entries[idx] = rec; else data.entries.push(rec);
   data.entries.sort((a, b) => a.date < b.date ? -1 : 1);
 
@@ -1162,6 +1198,8 @@ function boot(){
     persistLocal();
   }
   renderAll();
+  // 没配 token：数据只在本地，先明确告知
+  if (!getToken()) setSyncState('local', '💻 仅本地');
   // 打开页面立刻拉一次，并且把结果说出来（成功/失败都提示）
   pullRemote(false);
 
